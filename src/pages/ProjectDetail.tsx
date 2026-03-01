@@ -914,7 +914,7 @@ export function ProjectDetailPage() {
               <ListChecks className="h-5 w-5 text-brand-500" />
               All Milestones ({milestones.length})
             </h3>
-            {(project.status === 'draft' || project.status === 'active') && (
+            {isManager && (project.status === 'draft' || project.status === 'active') && (
               <Button size="sm" leftIcon={<Plus className="h-4 w-4" />} onClick={handleOpenAddMilestone}>
                 Add milestone
               </Button>
@@ -926,9 +926,9 @@ export function ProjectDetailPage() {
                 <Target className="h-12 w-12 text-neutral-300 mx-auto mb-3" />
                 <p className="font-medium text-neutral-600">No milestones yet</p>
                 <p className="text-sm text-neutral-500 mt-1 mb-4">
-                  Add milestones to track project progress
+                  {isManager ? 'Add milestones to track project progress' : 'Project milestones will appear here'}
                 </p>
-                {(project.status === 'draft' || project.status === 'active') && (
+                {isManager && (project.status === 'draft' || project.status === 'active') && (
                   <Button size="sm" onClick={handleOpenAddMilestone} leftIcon={<Plus className="h-4 w-4" />}>
                     Add first milestone
                   </Button>
@@ -947,18 +947,18 @@ export function ProjectDetailPage() {
                         config.lineColor
                       )} />
                     )}
-                    {/* Status icon - clickable for quick status change */}
+                    {/* Status icon - clickable for quick status change (managers only) */}
                     <div
-                      className="cursor-pointer"
+                      className={isManager && project.status === 'active' ? 'cursor-pointer' : ''}
                       onClick={() => {
-                        if (project.status !== 'active') return
+                        if (!isManager || project.status !== 'active') return
                         // Cycle through statuses: pending -> in_progress -> completed -> pending
                         const nextStatus = milestone.status === 'pending' ? 'in_progress'
                           : milestone.status === 'in_progress' ? 'completed'
                           : 'pending'
                         handleQuickStatusChange(milestone.id, nextStatus)
                       }}
-                      title={project.status === 'active' ? 'Click to change status' : undefined}
+                      title={isManager && project.status === 'active' ? 'Click to change status' : undefined}
                     >
                       <MilestoneIcon status={milestone.status} />
                     </div>
@@ -993,8 +993,8 @@ export function ProjectDetailPage() {
                           >
                             {milestone.status.replace('_', ' ')}
                           </Badge>
-                          {/* Edit/Delete buttons - visible on hover */}
-                          {(project.status === 'draft' || project.status === 'active') && (
+                          {/* Edit/Delete buttons - visible on hover (managers only) */}
+                          {isManager && (project.status === 'draft' || project.status === 'active') && (
                             <div className="opacity-0 group-hover:opacity-100 flex gap-1 transition-opacity">
                               <Button
                                 size="sm"
