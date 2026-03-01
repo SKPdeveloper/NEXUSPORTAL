@@ -1,0 +1,29 @@
+{
+  "name": "Veltora Portal",
+  "short_name": "Portal",
+  "description": "Клієнтський портал Veltora — тікети, документи, проекти",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#ff5d3a",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "lang": "uk",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}

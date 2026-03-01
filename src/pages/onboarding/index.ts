@@ -1,0 +1,5 @@
+export { OnboardingPasswordPage } from './OnboardingPassword'
+export { OnboardingTourPage } from './OnboardingTour'
+export { OnboardingProfilePage } from './OnboardingProfile'
+export { OnboardingMFAPage } from './OnboardingMFA'
+export { OnboardingSetupChecklistPage } from './OnboardingSetupChecklist'

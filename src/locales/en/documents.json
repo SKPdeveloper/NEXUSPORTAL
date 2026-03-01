@@ -1,0 +1,98 @@
+{
+  "title": "Documents",
+  "uploadDocument": "Upload document",
+  "viewDocument": "View document",
+  "downloadDocument": "Download",
+  "backToDocuments": "Back to documents",
+  "types": {
+    "pdf": "PDF",
+    "docx": "Word Document",
+    "xlsx": "Excel Spreadsheet",
+    "csv": "CSV File",
+    "png": "PNG Image",
+    "jpg": "JPEG Image",
+    "zip": "ZIP Archive",
+    "other": "File"
+  },
+  "detail": {
+    "sharedBy": "Shared by",
+    "sharedOn": "Shared on",
+    "fileSize": "File size",
+    "version": "Version {{version}}",
+    "updated": "Updated {{date}}",
+    "seeHistory": "See history",
+    "accessExpiry": "Available until {{date}}",
+    "downloadCount": "Downloaded {{count}} times",
+    "preview": "Preview",
+    "previewNotAvailable": "Preview not available — download to view"
+  },
+  "upload": {
+    "title": "Upload document",
+    "dropzone": "Drag and drop files here",
+    "browse": "or browse files",
+    "uploading": "Uploading...",
+    "fields": {
+      "title": "Title",
+      "titleHelper": "Auto-filled from filename",
+      "description": "Description (optional)",
+      "category": "Category",
+      "tags": "Tags",
+      "tagsHelper": "Comma-separated"
+    }
+  },
+  "share": {
+    "title": "Share document",
+    "whoCanAccess": "Who can access this document",
+    "options": {
+      "onlyMe": "Only me (draft/private)",
+      "allClients": "All clients",
+      "specificClients": "Specific clients",
+      "specificCompanies": "Specific companies"
+    },
+    "advanced": {
+      "title": "Advanced options",
+      "accessExpiry": "Remove access on",
+      "requireConfirmation": "Require download confirmation",
+      "confirmationNote": "Client must click 'I understand this is confidential' to download",
+      "watermark": "Watermark downloads",
+      "watermarkNote": "Embed client name and timestamp into downloaded PDF"
+    },
+    "preview": "{{count}} clients will be able to see this document.",
+    "publish": "Share document",
+    "saveDraft": "Save as draft"
+  },
+  "versions": {
+    "title": "Version history",
+    "current": "Current",
+    "download": "Download this version"
+  },
+  "empty": {
+    "client": {
+      "title": "Nothing here yet.",
+      "description": "When your account manager shares documents, contracts, or reports with you, they'll appear here."
+    },
+    "manager": {
+      "title": "No documents yet.",
+      "description": "Upload contracts, reports, or any files you want to share with your clients.",
+      "cta": "Upload a document"
+    }
+  },
+  "success": {
+    "uploaded": "Document uploaded and shared.",
+    "deleted": "Document deleted.",
+    "accessGranted": "Access granted to {{name}}.",
+    "accessRevoked": "Access revoked."
+  },
+  "confirm": {
+    "deleteTitle": "Delete this document?",
+    "deleteDescription": "This will permanently delete the document and all its versions. Clients will no longer be able to access it.",
+    "deleteConfirm": "Delete document",
+    "revokeTitle": "Remove {{name}}'s access to this document?",
+    "revokeDescription": "They will no longer be able to view or download it. You can re-share it later if needed.",
+    "revokeConfirm": "Remove access"
+  },
+  "watermark": {
+    "tooltip": "When enabled, each downloaded PDF will have the downloader's name and download timestamp added as a subtle watermark."
+  },
+  "preparing": "Preparing your download..."
+}

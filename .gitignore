@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+uploads/
+server/node_modules/
+server/dist/
+server/.env
+.DS_Store
+Thumbs.db
+*.pem
+coverage/
+.turbo/
+nul
+*.jpg
+.claude/

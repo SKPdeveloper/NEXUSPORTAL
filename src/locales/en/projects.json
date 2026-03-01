@@ -1,0 +1,65 @@
+{
+  "title": "Projects",
+  "newProject": "Create project",
+  "viewProject": "View project",
+  "backToProjects": "Back to projects",
+  "status": {
+    "active": "Active",
+    "on_hold": "On Hold",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "milestoneStatus": {
+    "pending": "Pending",
+    "in_progress": "In Progress",
+    "completed": "Completed",
+    "overdue": "Overdue"
+  },
+  "detail": {
+    "description": "Description",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "manager": "Project manager",
+    "client": "Client",
+    "company": "Company",
+    "progress": "{{completed}} of {{total}} milestones completed"
+  },
+  "milestones": {
+    "title": "Milestones",
+    "add": "Add milestone",
+    "dueDate": "Due {{date}}",
+    "completedOn": "Completed {{date}}"
+  },
+  "comments": {
+    "title": "Project comments",
+    "placeholder": "Leave a note for your project team...",
+    "send": "Send"
+  },
+  "form": {
+    "name": "Project name",
+    "description": "Description",
+    "client": "Client",
+    "startDate": "Start date",
+    "endDate": "End date (optional)",
+    "enableComments": "Enable client comments",
+    "submit": "Create project",
+    "save": "Save changes"
+  },
+  "empty": {
+    "client": {
+      "title": "No active projects.",
+      "description": "Your projects will appear here once your account manager sets them up."
+    },
+    "manager": {
+      "title": "No projects yet.",
+      "description": "Create a project to track milestones, share progress with clients, and keep everything in one place.",
+      "cta": "Create project"
+    }
+  },
+  "success": {
+    "created": "Project created.",
+    "updated": "Project updated.",
+    "milestoneAdded": "Milestone added.",
+    "milestoneCompleted": "Milestone marked as completed."
+  }
+}

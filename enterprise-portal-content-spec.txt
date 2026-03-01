@@ -1,0 +1,1803 @@
+================================================================================
+  NEXUSPORTAL — CONTENT, UX & PRODUCT SPECIFICATION EXTENSION
+  Addendum to Technical Specification v1.0
+  Version 1.1 | March 2026
+  Company Profile: IT / Software Development | B2C
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART A. COMPANY IDENTITY & NARRATIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A.1 COMPANY PROFILE (FICTIONAL REFERENCE COMPANY — ADAPT TO REAL DATA)
+────────────────────────────────────────────────────────────────────────
+
+  Company Name:      Veltora
+  Legal Name:        Veltora Technologies LLC
+  Founded:           2018
+  Headquarters:      Remote-first, registered in Tallinn, Estonia
+  Team size:         28 people (engineers, designers, PMs, support)
+  Core product:      SaaS platform for personal finance automation
+                     targeting individual consumers and freelancers
+  Secondary:         Custom software projects for individual clients
+  Mission statement: "We build software that gives people back their time."
+  Tone of voice:     Confident, clear, warm. No corporate jargon.
+                     Speak like a smart friend, not a press release.
+  Brand personality: Honest · Precise · Human · Quietly ambitious
+
+  NOTE FOR IMPLEMENTATION: All company text below is written as live copy —
+  it can be used directly in the UI. Replace "Veltora" with the real company
+  name. The structure, tone, and UX patterns remain valid regardless of content.
+
+
+A.2 ABOUT PAGE — FULL COPY
+───────────────────────────
+
+  PAGE TITLE (H1):
+    "We build software people actually want to use."
+
+  LEAD PARAGRAPH (hero section, below H1):
+    "Veltora is a software company based in Europe, building tools that help
+    people manage money, time, and complexity — without requiring a degree
+    to understand them. Since 2018, we've shipped products used by over
+    120,000 people across 40 countries."
+
+  SECTION: Our Story
+    Heading: "Started out of frustration."
+    Body:
+      "Like most software companies, we started because existing tools
+      weren't good enough. Our founders — a backend engineer and a UX
+      designer — spent years watching people abandon useful software
+      because it was too slow, too confusing, or simply too ugly to
+      look at every day.
+
+      So we decided to fix that. Not by reinventing everything, but by
+      caring more about the details than our competitors were willing to.
+      Fast load times. Clear language. Interfaces that don't require a
+      manual. It sounds simple because it is — and yet it remains rare.
+
+      Today Veltora is a team of 28 people working across 12 time zones.
+      We don't have a main office. We have a product, a set of values,
+      and a shared calendar with a lot of async updates."
+
+  SECTION: What We Believe
+    Heading: "A few things we take seriously."
+
+    Belief card 1 — Icon: Zap
+      Title: "Speed is a feature."
+      Body: "We obsess over load times, perceived performance, and
+      responsiveness. If something feels slow, it is slow — regardless
+      of what the metrics say."
+
+    Belief card 2 — Icon: Eye
+      Title: "Clarity over cleverness."
+      Body: "We choose the simple word over the impressive one. The
+      obvious UI pattern over the novel one. Our job is to solve your
+      problem, not to show you how sophisticated our thinking is."
+
+    Belief card 3 — Icon: Shield
+      Title: "Your data stays yours."
+      Body: "We don't sell data. We don't run ads. We charge money for
+      software that works. That's the whole model."
+
+    Belief card 4 — Icon: Users
+      Title: "Support is part of the product."
+      Body: "You shouldn't need to post in a community forum and wait
+      three days to get a feature explained. We're here. We respond."
+
+  SECTION: The Team
+    Heading: "People you'll actually talk to."
+    Subheading:
+      "We're a small team. When you open a support ticket, it goes to
+      a person with a name and a job title — not a queue managed by
+      a bot pretending to be a person."
+    CTA: "Meet the team →" (links to /team directory — manager+ only)
+
+  SECTION: Numbers (Stats bento row)
+    Stat 1: 120,000+ — Active users worldwide
+    Stat 2: 40       — Countries represented
+    Stat 3: 28       — Team members
+    Stat 4: 4.8 / 5  — Average support satisfaction score
+    Stat 5: < 3h     — Average first response time
+
+  SECTION: Join Us / Work With Us
+    Heading: "Interested in working together?"
+    Body:
+      "Whether you're a potential client, a prospective team member,
+      or just someone who has a question — we're easy to reach.
+      No form that goes into a void. No automated reply that pretends
+      to be human."
+    CTA primary:   "Get in touch" (→ /contact)
+    CTA secondary: "Request portal access" (→ /request-access)
+
+
+A.3 SERVICES / PRODUCTS PAGE — FULL COPY
+──────────────────────────────────────────
+
+  PAGE TITLE (H1):
+    "What we build."
+
+  LEAD:
+    "Our flagship product is Veltora Finance. We also take on a
+    limited number of custom development projects each year for
+    clients who need something built from scratch."
+
+  ── PRODUCT CARD: Veltora Finance ──────────────────────────────────────────
+    Badge:       "Core Product"
+    Tagline:     "Personal finance, automated."
+    Description:
+      "Veltora Finance connects to your bank accounts, categorizes
+      your spending automatically, and shows you where your money
+      actually goes — without asking you to manually enter a single
+      transaction.
+
+      Built for people who are serious about their finances but
+      don't want finance to be a part-time job."
+
+    Features list (as bento mini-cards):
+      · Automatic transaction import from 3,400+ banks (Open Banking API)
+      · AI-powered categorization with manual override
+      · Budget rules engine ("alert me when I spend more than X on Y")
+      · Net worth tracker across accounts, investments, and assets
+      · Recurring expense detector and subscription audit
+      · Annual tax summary export (CSV, PDF)
+      · End-to-end encryption on all financial data
+
+    Platforms:    Web · iOS · Android
+    Pricing:      Free (basic) · Pro $9/mo · Family $15/mo
+    CTA:          "Start for free" / "See full pricing"
+  ──────────────────────────────────────────────────────────────────────────
+
+  ── SERVICE CARD: Custom Development ───────────────────────────────────────
+    Badge:       "By Application"
+    Tagline:     "Software built for your specific problem."
+    Description:
+      "Each year we work with a small number of clients on custom
+      software projects. We're selective — we take projects where
+      we can genuinely help, and we say no to everything else.
+
+      We don't hand you off to a junior team after the contract is
+      signed. The same people who scoped the project build it."
+
+    What we build:
+      · Web applications (React + Node.js)
+      · Internal tools and portals
+      · API integrations and data pipelines
+      · Mobile apps (React Native)
+      · Technical audits and code reviews
+
+    What we don't do:
+      · Blockchain / NFT / Web3 anything
+      · Outsourced staff augmentation
+      · Projects without a real brief
+
+    Engagement model: Fixed-scope or retainer. Minimum 3-month engagement.
+    CTA: "Tell us about your project" (→ /contact, pre-fills subject)
+  ──────────────────────────────────────────────────────────────────────────
+
+
+A.4 CONTACT PAGE — FULL COPY
+──────────────────────────────
+
+  PAGE TITLE (H1):
+    "Say hello."
+
+  LEAD:
+    "Pick the right channel and we'll get back to you fast. We're
+    a small team — there's no tier-1 support that escalates to
+    tier-2. You talk to someone who can actually help."
+
+  CONTACT OPTIONS (card grid):
+
+    Card 1 — General Inquiries
+      Icon: MessageSquare
+      Title: "General questions"
+      Body:  "Anything that doesn't fit another category — press
+              inquiries, partnership ideas, existential questions
+              about software."
+      CTA:   "Send a message" (→ opens contact form with Subject: General)
+
+    Card 2 — Product Support
+      Icon: Headphones
+      Title: "Support for Veltora Finance"
+      Body:  "Bug reports, billing questions, account access issues.
+              We aim to respond within 3 hours on business days."
+      CTA:   "Open a support ticket" (→ /request-access if guest,
+                                         /tickets/new if client)
+      Note (small): "Already a client? Log in to get faster support."
+
+    Card 3 — Custom Projects
+      Icon: Code2
+      Title: "Custom development"
+      Body:  "Tell us what you're building. We'll respond within
+              one business day with whether it's something we can
+              take on."
+      CTA:   "Start the conversation" (→ contact form, Subject: Project)
+
+    Card 4 — Careers
+      Icon: Briefcase
+      Title: "Join the team"
+      Body:  "We hire slowly and rarely. But when we do, we post
+              here first."
+      CTA:   "See open roles" (→ /careers, external or internal page)
+
+  CONTACT FORM FIELDS:
+    - Your name (required)
+    - Email address (required)
+    - Subject (select: General / Support / Project / Careers / Other)
+    - Message (textarea, min 20 chars, max 2000)
+    - [Checkbox] I'm happy to receive occasional product updates
+    Submit button: "Send message"
+
+  After submit (inline, no page reload):
+    Success state:
+      Icon: CheckCircle (green)
+      Heading: "Got it. We'll be in touch."
+      Body: "Expect a reply to {email} within 3 business hours.
+             Check your spam folder if you don't hear from us."
+      CTA: "Back to homepage"
+
+    Error state:
+      Icon: AlertCircle (red)
+      Heading: "Something went wrong."
+      Body: "Your message wasn't sent. Please try again, or email
+             us directly at hello@veltora.io"
+      CTA: "Try again"
+
+
+A.5 PUBLIC LANDING PAGE (Homepage) — FULL COPY
+────────────────────────────────────────────────
+
+  HERO SECTION
+    Eyebrow text:  "Client & Support Portal"
+    H1:            "Your Veltora account,\nall in one place."
+    Subheading:    "Track your support requests, access your documents,
+                   follow project progress, and get answers — without
+                   waiting on an email chain."
+    CTA primary:   "Sign in to your account"
+    CTA secondary: "Request access"
+    Hero visual:   Abstract bento grid illustration showing dashboard
+                   preview (blurred/stylized, not real data)
+
+  FEATURE ROW (3 columns, icon + heading + body)
+
+    Feature 1 — Icon: TicketCheck
+      Heading: "Support that doesn't disappear."
+      Body: "Open a ticket and watch it move. Every update is tracked,
+             every response is logged, and you can see exactly where
+             things stand at any moment."
+
+    Feature 2 — Icon: FolderOpen
+      Heading: "Your documents, always accessible."
+      Body: "Contracts, invoices, reports — everything your account
+             manager shares with you lives here, organized and
+             downloadable whenever you need it."
+
+    Feature 3 — Icon: LayoutDashboard
+      Heading: "One dashboard, not ten emails."
+      Body: "Your projects, tickets, and recent activity, summarized
+             in a single view. No inbox archaeology required."
+
+  TRUST SECTION
+    Heading: "Used by people who have better things to do than
+             chase down support emails."
+    Stat row: 120,000+ users · 98% ticket resolution rate ·
+              < 3h average response · 4.8/5 satisfaction
+
+  CTA SECTION (bottom of page)
+    Heading: "Already a client?"
+    Body: "Sign in to your portal account to access your dashboard,
+           tickets, and documents."
+    CTA: "Sign in" (primary) / "Request access" (secondary, softer)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART B. ROLE-BY-ROLE FUNCTIONAL NARRATIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+B.1 GUEST EXPERIENCE NARRATIVE
+────────────────────────────────
+
+  A guest lands on the portal without any credentials. Their journey
+  has three possible motivations:
+
+  Scenario G-1: "I need support but I'm not a registered client."
+    Path: Landing → "Request access" → Registration form →
+          Confirmation email → Pending approval by manager →
+          Email invite → Account activated.
+    What they see: Only the public homepage, About, Services, Contact.
+    What they cannot see: Any pricing details (default off), team directory,
+                          knowledge base beyond public articles.
+    Friction reduction: The "Request access" form is as short as possible —
+                        name, email, company (optional), short message. No
+                        password set at this stage. Password is set via the
+                        invite link after manager approves.
+
+  Scenario G-2: "I'm a current client who forgot my password."
+    Path: Landing → "Sign in" → "Forgot password" → Email reset link →
+          New password set → Dashboard.
+    Token expiry: Reset link valid for 2 hours. After expiry, show inline
+                  message with "Request a new link" — no dead ends.
+
+  Scenario G-3: "I'm just browsing."
+    Path: Landing → About → Services → Contact (form or leave).
+    No registration prompts until they click a protected link.
+    Conversion nudge: Sticky bottom bar on mobile: "Already a client?
+                      Sign in →" — subtle, non-intrusive.
+
+
+B.2 CLIENT EXPERIENCE NARRATIVE
+─────────────────────────────────
+
+  The client is an individual consumer — not a procurement team, not a
+  technical person. They've paid for Veltora Finance or are on a custom
+  project. They use the portal to track what's happening with their
+  account. Their primary emotions: "Is this being handled?" and
+  "Where do I find that thing they sent me?"
+
+  DASHBOARD — What the client sees first:
+    The dashboard should answer three questions in under 5 seconds:
+      1. "Is anything waiting for my response?" (tickets awaiting_client)
+      2. "Has anything new been shared with me?" (recent documents)
+      3. "Is my project on track?" (active project status)
+
+    Everything else is secondary. The bento layout reflects this priority —
+    the "needs your attention" cell is largest and appears top-left.
+
+  KEY CLIENT FLOWS (detailed):
+
+  ── Flow C-1: Submit a Support Ticket ──────────────────────────────────────
+    Entry points:
+      · Dashboard → "New Ticket" quick action button
+      · Tickets section → "+ New Ticket" button
+      · Any KB article → "This didn't help — contact support" link
+
+    Form fields:
+      · Subject (text, max 120 chars)
+        Placeholder: "Briefly describe the issue"
+        Helper text:  "Good: 'Transaction from Apr 12 not categorized'
+                       Not ideal: 'problem with the app'"
+      · Category (select): Account & Billing / Technical Issue /
+                            Data & Privacy / Feature Question / Other
+      · Description (rich text, Tiptap editor — minimal toolbar:
+                     bold, italic, unordered list, link, inline code)
+        Placeholder: "Tell us what happened. The more detail, the faster
+                      we can help. You can attach screenshots below."
+      · Priority (radio, subtle UI — not dramatic):
+          Normal (default) · High (impacts my work) · Urgent (blocking)
+        Note: "If urgent, we'll contact you directly. Please make sure
+              your phone number is in your profile."
+      · Attachments: drag-and-drop zone, or "browse files"
+        Accepted: PNG, JPG, WEBP, PDF, TXT, CSV, MP4 (screen recordings)
+        Limit: 25 MB per file, 5 files per ticket on creation
+
+    Submit button: "Submit ticket"
+    Loading state: Button changes to spinner + "Submitting…"
+
+    Success state (inline, not modal):
+      "Your ticket has been submitted."
+      "Ticket #TKT-0042 · Submitted just now"
+      "You'll receive an email confirmation and updates at {email}."
+      "Expected first response: within 3 hours" (pulled from priority SLA)
+      CTA: "View ticket" / "Back to dashboard"
+
+  ── Flow C-2: Reply to a Ticket Update ─────────────────────────────────────
+    Client receives email notification: "Your ticket TKT-0042 has been
+    updated by Alex M."
+    Email contains: snippet of manager's message + "Reply in portal" button.
+
+    Two reply paths:
+      A) Via portal (preferred): Click button → authenticate if not logged in →
+         land directly on the ticket → reply box pre-focused at bottom.
+      B) Via email reply: Portal parses incoming email reply (future v1.1 scope),
+         creates comment automatically. For v1.0: show instruction in email:
+         "To reply, click the button above — email replies are not monitored."
+
+    Reply box:
+      Tiptap editor, same toolbar as ticket creation.
+      Button: "Send reply"
+      After send: new comment appears instantly (optimistic update),
+                  manager receives notification.
+
+  ── Flow C-3: Download a Shared Document ───────────────────────────────────
+    Entry: Dashboard → "Recent documents" cell → document card
+           OR Documents section → document list
+
+    Document card shows:
+      · File type icon (PDF / DOCX / XLSX / ZIP)
+      · Document title
+      · Shared by: [Avatar] Alex M. · 2 days ago
+      · File size
+      · Access expiry (if set): "Available until Mar 15, 2026"
+
+    Document detail page:
+      · Title (H1)
+      · Description (if set by manager)
+      · Preview: PDF renders inline (PDF.js). Images render inline.
+                 DOCX/XLSX show "Preview not available — download to view"
+                 with file info and icon.
+      · Version badge: "Version 3 · Updated Mar 1" with "See history"
+        link (shows previous versions, all downloadable).
+      · Download button: "Download (2.4 MB)"
+        — On click: logs download, triggers signed URL redirect.
+        — Watermark: if enabled by manager, a processing indicator
+          appears for 1–2s: "Preparing your download…" then auto-starts.
+      · Share: NOT available to clients. They cannot re-share documents.
+
+    Empty state (no documents yet):
+      Illustration: folder with a small lock icon, minimalist
+      Heading: "Nothing shared with you yet."
+      Body: "When your account manager shares documents, reports, or
+             contracts with you, they'll appear here."
+
+  ── Flow C-4: View Project Status ──────────────────────────────────────────
+    Entry: Dashboard → "My Projects" cell → project card
+           OR Projects section → project list
+
+    Project detail (client view, read-only):
+      · Project name and status badge (Active / On Hold / Completed)
+      · Description (as set by manager)
+      · Progress bar: "3 of 5 milestones completed"
+      · Milestones timeline (horizontal, mobile: vertical):
+          Each milestone: title + due date + status dot (grey/green/red)
+          Completed milestones: checkmark + completion date
+          Upcoming: date + status
+          Overdue (if visible to client): amber indicator with note
+      · Project comments thread (if manager enabled for this project):
+          Only comments marked "client_visible" appear here.
+          Client can reply to manager comments.
+          Placeholder: "Leave a note for your project team…"
+      · Files attached to project (if shared with client)
+
+  ── Flow C-5: Update Profile ───────────────────────────────────────────────
+    Entry: Top-right avatar → "Profile settings"
+           OR direct path: /profile
+
+    Profile settings page (tabbed layout):
+
+    Tab 1 — Personal info:
+      · Full name (text)
+      · Display name (text, auto-filled, shown in portal)
+      · Avatar: upload (JPG/PNG, max 2 MB), or choose from 8 generated
+                initials-based avatars with color options
+      · Job title (optional)
+      · Phone number (optional, shown to assigned manager only)
+      · Bio / Note (textarea, max 500 chars — visible to manager)
+
+    Tab 2 — Account & Security:
+      · Email (read-only, grayed out; note: "Contact support to change email")
+      · Change password: current password + new password + confirm
+        Password strength meter (zxcvbn library):
+          Weak / Fair / Good / Strong — shown in real-time as typing
+          Requirements shown as inline checklist (not red error):
+            ✓ At least 12 characters
+            ✓ At least one uppercase letter
+            ✓ At least one number
+            ✓ At least one special character
+      · Two-factor authentication (toggle):
+          Off (default for clients) → click enables setup flow:
+          1. "Scan this QR code with an authenticator app
+             (Google Authenticator, Authy, 1Password)"
+          2. QR code rendered inline
+          3. "Enter the 6-digit code from your app to confirm"
+          4. Success: "Two-factor authentication is now active."
+          5. Show recovery codes (one-time display):
+             "Save these somewhere safe. If you lose your device,
+             you'll need these codes to access your account."
+             [Download as .txt] [Copy to clipboard]
+
+    Tab 3 — Notifications:
+      Matrix layout (rows = event types, columns = channels):
+
+      Event type               | In-portal | Email
+      ─────────────────────────┼───────────┼───────
+      Ticket update            |    ✓      |   ✓
+      Ticket resolved          |    ✓      |   ✓
+      New document shared      |    ✓      |   ✓
+      Project status changed   |    ✓      |   ○
+      New announcement         |    ○      |   ○
+      ─────────────────────────┴───────────┴───────
+      ✓ = on by default  ○ = off by default
+
+      Each cell is a single toggle. No "save" button needed —
+      changes auto-save with a subtle "Saved" toast.
+
+    Tab 4 — Privacy:
+      · "Download my data" — triggers JSON export of all user data,
+        emails download link within 5 minutes.
+      · "Delete my account" — shows confirmation modal (see UX section).
+
+
+B.3 MANAGER EXPERIENCE NARRATIVE
+──────────────────────────────────
+
+  A manager's day in the portal follows a predictable rhythm:
+    Morning: check dashboard for overnight ticket activity,
+             review what needs their response today.
+    Midday:  process ticket replies, update project statuses,
+             share new documents with clients.
+    Afternoon: respond to client project questions,
+               draft announcements, review analytics.
+
+  The portal must support interrupt-driven work. Managers are context-
+  switching constantly. Deep workflows must save state automatically.
+  Nothing should be lost because someone got a Slack message mid-form.
+
+  KEY MANAGER FLOWS (detailed):
+
+  ── Flow M-1: Manage Ticket Queue ──────────────────────────────────────────
+    The ticket queue is the manager's primary workspace.
+
+    Queue view (default: table with filters):
+      Columns: #, Subject, Client, Company, Priority, Status, Last update,
+               SLA remaining, Assigned to
+      Default sort: SLA remaining ASC (most urgent first)
+      Quick filters (chip row above table):
+        All · Mine · Unassigned · Awaiting client ·
+        Overdue SLA · High/Urgent
+      Search: inline search within queue (client name, ticket subject, #)
+
+    Bulk actions (checkbox select + action bar):
+      · Assign to (select manager from dropdown)
+      · Change priority
+      · Change status
+      · Export selected (CSV)
+
+    Ticket detail (opens in right Drawer, not new page — preserves queue
+    context, manager can process multiple tickets without navigation):
+
+      Drawer layout (top to bottom):
+        1. Ticket header: # · title · status badge · priority badge
+        2. Metadata row: created by · created at · assigned to (editable
+           inline) · SLA deadline with time remaining counter
+        3. Comment thread (chronological, oldest first):
+           Client comments: left-aligned, avatar, timestamp
+           Manager public replies: right-aligned, avatar, timestamp
+           Manager internal notes: right-aligned, amber background,
+                                   "Internal note" label, lock icon
+        4. Reply area (bottom, sticky):
+           Toggle: [Public reply] [Internal note]
+           Editor: Tiptap (full toolbar for replies)
+           Attachment: "+ Attach file" inline
+           Button: "Send reply" / "Send note"
+        5. Sidebar panel (within drawer, collapsible):
+           · Client info card (name, email, company, last login)
+           · Quick link: "View client account →"
+           · Ticket history (status change log, timestamps)
+           · Related tickets (other open tickets from same client)
+
+    Status transitions (manager-initiated):
+      Open → In Progress:     "Take ticket" button appears when unassigned.
+                              Auto-assigns to current manager.
+      In Progress → Awaiting: "Waiting on client" button. Pauses SLA timer.
+      Awaiting → In Progress: Auto-triggered when client replies.
+                              Manual: "Mark as in progress" button.
+      Any → Resolved:         "Resolve" button. Triggers client notification:
+                              "Your issue has been resolved. Was this helpful?"
+      Resolved → Closed:      Auto after 7 days. Manual: "Close ticket."
+      Closed → Reopened:      Only by client ("This issue isn't resolved").
+                              Reopening notifies manager.
+
+  ── Flow M-2: Invite a New Client ──────────────────────────────────────────
+    Entry: Clients section → "+ Invite client" button
+           OR Dashboard → Quick Actions → "Invite client"
+
+    Step 1 — Client details:
+      · First name (required)
+      · Last name (required)
+      · Email address (required)
+      · Company name (required) — creates new Company record if not exists,
+        or select from existing (typeahead dropdown)
+      · Phone (optional)
+      · Note to client (optional): "Add a personal message to the invite email"
+        Textarea, max 300 chars. Appears verbatim in the invite email.
+
+    Step 2 — Access configuration:
+      · Which modules to enable for this client:
+        [✓] Support Tickets  [✓] Documents  [✓] Projects  [○] Knowledge Base
+      · Initial documents to share (optional):
+        Multi-select from document library. Documents are queued for sharing.
+      · Assign project (optional): link to existing project immediately.
+
+    Step 3 — Preview & Send:
+      Shows a preview of the invite email exactly as the client will see it.
+      Two buttons: "Send invite" and "Save draft" (draft = client created
+      in inactive state, no email sent yet).
+
+    After send:
+      · Client record created in "Pending" status.
+      · Invite link generated (72-hour expiry, single-use).
+      · Manager sees: "Invite sent to sarah@email.com. Link expires in 72h."
+        Option: "Copy invite link" (for manual sharing via other channel).
+        Option: "Resend invite" (regenerates link, invalidates previous).
+
+    Invite email (sent to client):
+      Subject: "You've been invited to Veltora's client portal"
+      Body:
+        "Hi [First name],
+
+        [Manager name] from Veltora has set up a portal account for you.
+        Your client portal gives you a private space to:
+
+          · Track and update your support requests
+          · Access documents and files shared with you
+          · Follow the status of your projects
+
+        [Manager's personal note — if provided]
+
+        Click below to set up your account. This link is valid for 72 hours.
+
+        [Set up my account →]
+
+        If you weren't expecting this, you can ignore this email.
+        Questions? Reply to this email or reach us at support@veltora.io"
+
+  ── Flow M-3: Share a Document ─────────────────────────────────────────────
+    Entry: Documents section → "+ Upload document"
+           OR Clients/:id → Documents tab → "+ Share document"
+
+    Upload step:
+      · Drag-and-drop zone (or "browse files")
+      · While uploading: filename + progress bar (real %)
+        On error (wrong type / too large):
+          Inline error, not toast: "File type not allowed" with accepted types listed.
+      · Title (auto-filled from filename, editable)
+      · Description (optional)
+      · Category (select from configured list)
+      · Tags (freeform, comma-separated, with autocomplete from existing tags)
+
+    Sharing step:
+      Who can access this document:
+        ○ Only me (draft/private)
+        ○ All clients (visible to all client accounts)
+        ○ Specific clients (multi-select with search)
+        ○ Specific companies (all users in that company)
+
+      Advanced options (collapsible):
+        · Access expiry: [Date picker] "Remove access on"
+        · Require download confirmation: [toggle]
+          "Client must click 'I understand this is confidential' to download"
+        · Watermark downloads: [toggle]
+          "Embed client name and timestamp into downloaded PDF"
+
+      Preview:
+        Shows which users will gain access with a count:
+        "3 clients will be able to see this document."
+
+    After publish:
+      · Document available immediately.
+      · Notification sent to affected clients.
+      · Manager sees success toast: "Document shared with 3 clients."
+
+  ── Flow M-4: Post an Announcement ─────────────────────────────────────────
+    Entry: Announcements → "+ New announcement"
+
+    Form:
+      · Title (required, max 100 chars)
+        Character counter shown (red when < 20 chars remaining)
+      · Body (Tiptap rich editor — full formatting available)
+      · Visibility: Public (guest+) / Client (logged-in clients+) /
+                    Internal (managers+ only)
+      · Pin to top: [toggle] "Show this announcement at the top of the
+                              dashboard for all users in the audience"
+        Note: only one announcement can be pinned per audience level.
+              Enabling this unpins the previous one (with confirmation).
+      · Schedule:
+          ○ Publish now
+          ○ Schedule for: [date + time picker]
+            Preview text: "Will be published on March 15 at 9:00 AM CET"
+      · Expiry: [date picker, optional]
+        "Auto-archive on" — removes from active feed after this date.
+
+    Preview mode:
+      Full-page preview showing announcement exactly as target audience
+      will see it. Toggle: "View as: Client / Internal / Public"
+
+    If approval workflow is enabled (admin setting):
+      Button reads "Submit for review" not "Publish."
+      After submit: status = "Pending review." Admin receives notification.
+      Manager sees: "Your announcement is pending admin approval."
+
+  ── Flow M-5: View Client Analytics ────────────────────────────────────────
+    Entry: Analytics section → Client analytics tab
+
+    Metrics available per client account:
+      · Ticket volume over time (line chart, last 90 days)
+      · Average resolution time (compared to team average)
+      · Response time distribution (histogram: how quickly manager responded)
+      · Document activity (which documents were viewed/downloaded, when)
+      · Login frequency (last active, frequency heatmap)
+      · Ticket categories breakdown (donut chart)
+
+    Aggregate view (all assigned clients):
+      · Total open tickets by priority
+      · SLA compliance rate (% resolved within SLA)
+      · Most active clients (by ticket volume)
+      · Clients with no activity in 30+ days (churn risk indicator)
+
+    Export: "Download as CSV" for any date range.
+
+    Design note: Charts use Recharts. All charts have accessible
+    text alternatives (data table toggle below each chart).
+
+
+B.4 ADMIN EXPERIENCE NARRATIVE
+────────────────────────────────
+
+  The admin uses the portal primarily for configuration, oversight, and
+  intervention — not daily operational work. The admin dashboard should
+  communicate "system health at a glance" and surface exceptions.
+
+  KEY ADMIN FLOWS (detailed):
+
+  ── Flow A-1: Onboard a New Manager ────────────────────────────────────────
+    Entry: Admin → Users → "+ Add user"
+
+    Form:
+      · Email (required)
+      · First name, Last name (required)
+      · Role (select: Manager / Admin)
+      · Department (text, optional)
+      · Job title (text, optional)
+      · Send welcome email: [✓ checked by default]
+        Welcome email template preview available.
+
+    On create:
+      · Account created in Active state.
+      · Temporary password generated (or password set via email link).
+      · If MFA is enabled as mandatory for the role: first login forces
+        MFA enrollment before accessing any portal feature.
+
+  ── Flow A-2: Audit Log Review ─────────────────────────────────────────────
+    Entry: Admin → Audit Log
+
+    Interface:
+      · Date range picker (default: last 7 days)
+      · Filters: User (searchable dropdown), Action type (multi-select),
+                 Entity type (multi-select), Result (Success / Failure)
+      · Results table:
+          Columns: Timestamp · User · Action · Entity · IP Address · Result
+          Row expand: shows full "changes" JSON diff (before/after)
+            Rendered as readable diff, not raw JSON:
+            "Priority changed: Normal → Urgent"
+            "Status changed: open → in_progress"
+
+    Notable events (pre-filtered shortcuts in sidebar):
+      · Failed login attempts (last 24h)
+      · Role changes
+      · Document downloads
+      · Admin actions
+      · Account deactivations
+
+    Export: paginated CSV download, max 10,000 rows per export.
+
+  ── Flow A-3: Simulate User View ───────────────────────────────────────────
+    Entry: Admin → Tools → Simulate User View
+           OR Admin → Users → [user row] → "Simulate view" action
+
+    This tool solves the #1 support admin problem: "I can't reproduce
+    what the client is seeing."
+
+    Interface:
+      1. Select user (searchable dropdown — type name or email)
+      2. Click "Start simulation"
+      3. The portal re-renders with a persistent orange banner at top:
+         "⚠ SIMULATION MODE — Viewing as: sarah@email.com (Client)
+          [Exit simulation]"
+      4. Admin navigates normally — all data shown is exactly what
+         that user would see (filtered by their role, their account,
+         their document access grants).
+      5. All actions in simulation mode are READ-ONLY.
+         Any attempt to click a mutating action (submit ticket, download)
+         shows: "Action disabled in simulation mode."
+      6. Exit: click banner button → returns to admin's own view.
+
+    Audit log entry: every simulation start and end is logged with
+    the target user's ID, duration, and pages viewed.
+
+  ── Flow A-4: Configure Company Branding ───────────────────────────────────
+    Entry: Admin → Company → Branding
+
+    Configurable:
+      · Company name (appears in page title, emails, footer)
+      · Company logo (upload SVG or PNG, min 200×200px)
+        Preview shows logo in nav bar context (light + dark mode)
+      · Favicon (upload ICO or PNG 32×32)
+      · Brand color (primary): hex picker + preview
+        Live preview shows: buttons, links, active nav items in chosen color.
+        Contrast check: automatic WCAG AA check against white background.
+        If fails: "This color may be hard to read on light backgrounds.
+                  Consider darkening it slightly."
+      · Support email (displayed in email templates and footer)
+      · Footer text (small print, company address, copyright year auto-fills)
+
+    Reset to defaults: "Restore default Veltora branding" (with confirmation)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART C. UX COPYWRITING — COMPLETE REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+C.1 VOICE & TONE GUIDELINES
+────────────────────────────
+
+  Core principle: Write for a smart person in a hurry.
+
+  DO:
+    · Use plain language. "Your ticket was closed" not "The support
+      request has been transitioned to a terminal state."
+    · Be direct about what happened and what to do next.
+    · Use active voice: "Alex resolved your ticket" not "Your ticket
+      has been resolved by Alex."
+    · Be specific: "3 files" not "some files." "March 15" not "soon."
+    · Acknowledge when something went wrong without being dramatic.
+    · Use "you" and "your" freely — this is personal software.
+
+  DON'T:
+    · Don't say "Please note that…" — just say the thing.
+    · Don't use "utilize" when "use" works.
+    · Don't celebrate basic actions: "Great job!" after submitting a
+      form is condescending. "Done." is respectful.
+    · Don't write error messages that blame the user:
+      "Invalid input" → "That doesn't look right — try again"
+    · Don't use ALL CAPS for emphasis. Use bold sparingly.
+    · Don't use ellipsis (…) in UI buttons or labels.
+    · Don't use exclamation marks in error or warning states.
+
+
+C.2 BUTTON LABELS — COMPLETE REFERENCE
+────────────────────────────────────────
+
+  Principle: Buttons describe the action that will happen, not a
+  vague state. "Save changes" not "OK." "Delete account" not "Confirm."
+
+  ACTION BUTTONS:
+    Create:        "New Ticket" / "Upload Document" / "Invite Client"
+                   "New Project" / "Add Milestone" / "Post Announcement"
+    Save:          "Save changes" (not "Save" alone — too vague)
+    Submit:        "Submit ticket" / "Send reply" / "Send invite"
+    Publish:       "Publish" / "Schedule post" / "Submit for review"
+    Delete:        "Delete ticket" / "Remove access" / "Delete account"
+                   (always name what is being deleted)
+    Cancel:        "Cancel" (secondary, always available next to destructive)
+    Discard:       "Discard changes" (not "Undo")
+
+  NAVIGATION BUTTONS:
+    "Back to dashboard"
+    "View all tickets"
+    "See full project"
+    "Open document"
+    "Go to profile"
+
+  LOADING STATES (button text during async operation):
+    "Submitting…" / "Uploading…" / "Saving…" / "Sending…"
+    Always disable the button during loading. Never show two spinning
+    buttons simultaneously.
+
+  CONFIRMATION DIALOGS — button pair conventions:
+    Delete account:     [Delete my account] [Keep my account]
+    Remove document:    [Delete document] [Cancel]
+    Revoke access:      [Revoke access] [Cancel]
+    Close ticket:       [Close ticket] [Keep open]
+    Discard draft:      [Discard] [Keep editing]
+
+    Destructive action button: always red (--color-danger)
+    Cancel button: always neutral ghost style, never red
+
+
+C.3 EMPTY STATES — COMPLETE REFERENCE
+───────────────────────────────────────
+
+  Principle: Empty states are the first impression for new users.
+  They should explain WHY it's empty and WHAT to do about it.
+  Structure: Illustration → Heading → Body → CTA (optional)
+
+  TICKETS — Client, no tickets yet:
+    Illustration: ticket stub, light pencil sketch style
+    Heading: "No tickets yet."
+    Body: "Have a question or running into something? Open a ticket
+           and we'll help you out."
+    CTA: "Open a ticket"
+
+  TICKETS — Manager, empty queue:
+    Illustration: inbox with a small checkmark
+    Heading: "You're all caught up."
+    Body: "No open tickets right now. Enjoy it while it lasts."
+    (No CTA — this is a success state, don't add noise)
+
+  DOCUMENTS — Client, no documents shared:
+    Illustration: folder with dotted outline
+    Heading: "Nothing here yet."
+    Body: "When your account manager shares documents, contracts,
+           or reports with you, they'll appear here."
+    (No CTA — client can't upload documents)
+
+  DOCUMENTS — Manager, no documents uploaded:
+    Illustration: file with upload arrow
+    Heading: "No documents yet."
+    Body: "Upload contracts, reports, or any files you want to
+           share with your clients."
+    CTA: "Upload a document"
+
+  PROJECTS — Client, no projects:
+    Illustration: roadmap/timeline outline
+    Heading: "No active projects."
+    Body: "Your projects will appear here once your account
+           manager sets them up."
+    (No CTA)
+
+  PROJECTS — Manager, no projects:
+    Illustration: kanban board outline
+    Heading: "No projects yet."
+    Body: "Create a project to track milestones, share progress
+           with clients, and keep everything in one place."
+    CTA: "Create project"
+
+  KNOWLEDGE BASE — search returns nothing:
+    Illustration: magnifying glass, no results
+    Heading: "No results for "{query}""
+    Body: "Try different words, or check if there's a typo.
+           If you can't find what you need, open a support ticket."
+    CTA: "Open a ticket"
+
+  NOTIFICATIONS — all read:
+    Illustration: bell with small checkmark
+    Heading: "You're up to date."
+    Body: "No new notifications."
+    (No CTA)
+
+  ANNOUNCEMENTS — none published:
+    Illustration: megaphone outline
+    Heading: "No announcements."
+    Body: "Company announcements will appear here."
+    (No CTA for client — manager sees "+ Post announcement" CTA)
+
+  AUDIT LOG — no results for filter:
+    Illustration: filter icon with empty list
+    Heading: "No events match your filters."
+    Body: "Try adjusting the date range or clearing some filters."
+    CTA: "Clear filters"
+
+
+C.4 FORM VALIDATION MESSAGES — COMPLETE REFERENCE
+───────────────────────────────────────────────────
+
+  Principle: Show validation inline on blur (not on submit). Never
+  show an error before the user has had a chance to type.
+  Error messages appear below the field with a red dot indicator.
+
+  REQUIRED FIELDS:
+    Generic:   "This field is required."
+    Email:     "Email is required."
+    Subject:   "Add a subject so we know what this is about."
+    Name:      "Please enter your name."
+
+  FORMAT ERRORS:
+    Email format:     "That doesn't look like a valid email address."
+    URL format:       "Please enter a valid URL (starting with https://)"
+    Phone format:     "Enter a phone number including country code, e.g. +380501234567"
+    Date in past:     "Please pick a future date."
+    File too large:   "This file is {size}MB. Maximum allowed is {limit}MB."
+    File type wrong:  "We can't accept .{ext} files here.
+                       Accepted formats: PDF, PNG, JPG, DOCX."
+
+  PASSWORD VALIDATION (real-time, not error — shown as checklist):
+    [✓/✗] At least 12 characters
+    [✓/✗] At least one uppercase letter (A–Z)
+    [✓/✗] At least one number (0–9)
+    [✓/✗] At least one special character (!@#$%…)
+    Password mismatch: "Passwords don't match."
+
+  SUBMISSION ERRORS (server-side, shown as inline banner above form):
+    Duplicate email:  "An account with this email already exists.
+                       Try signing in instead."
+    Auth failure:     "Incorrect email or password. Forgotten your
+                       password?" (with link)
+    MFA failure:      "That code is incorrect or has expired.
+                       Codes are valid for 30 seconds — try again."
+    Rate limited:     "Too many attempts. Please wait 15 minutes
+                       before trying again."
+    Server error:     "Something went wrong on our end. We've been
+                       notified. Please try again in a moment."
+    Session expired:  "Your session has expired. Please sign in again."
+                      (inline, not modal — redirect to login with
+                       returnUrl so they land back where they were)
+
+
+C.5 TOAST NOTIFICATIONS — COPY REFERENCE
+──────────────────────────────────────────
+
+  Principle: Toasts confirm that something happened (or failed).
+  Success toasts: 4 seconds, auto-dismiss. Error toasts: 8 seconds,
+  require manual dismiss. Always bottom-right on desktop, bottom-center
+  on mobile. Max 3 toasts visible simultaneously (queue the rest).
+
+  SUCCESS TOASTS:
+    Ticket created:    "Ticket #TKT-0042 submitted."
+    Ticket resolved:   "Ticket marked as resolved."
+    Reply sent:        "Reply sent."
+    Document uploaded: "Document uploaded and shared."
+    Document deleted:  "Document deleted."
+    Access granted:    "Access granted to {client name}."
+    Access revoked:    "Access revoked."
+    Profile saved:     "Profile updated."
+    Password changed:  "Password changed. You'll stay signed in."
+    Invite sent:       "Invite sent to {email}."
+    Announcement live: "Announcement published."
+    Settings saved:    "Settings saved."
+    Copied:            "Copied to clipboard."
+
+  ERROR TOASTS (with retry where possible):
+    Upload failed:     "Upload failed. Check your connection and try again."
+                       [Retry]
+    Send failed:       "Couldn't send your reply. Try again."  [Retry]
+    Delete failed:     "Couldn't delete this item. Try again."  [Retry]
+    Generic:           "Something went wrong. Refresh the page
+                        if this keeps happening."
+
+  INFO TOASTS:
+    SLA warning:       "Ticket TKT-0038 is approaching SLA deadline."  [View]
+    Invite expiring:   "Invite for {email} expires in 2 hours."  [Resend]
+    New message:       "{Client name} replied to TKT-0042."  [View]
+
+
+C.6 CONFIRMATION DIALOGS — FULL COPY
+──────────────────────────────────────
+
+  DELETE ACCOUNT (client):
+    Title:   "Delete your account?"
+    Body:    "This will permanently delete your account and all data
+              associated with it, including your tickets, documents,
+              and activity history. This cannot be undone.
+
+              If you're having trouble with something, we'd rather
+              help than see you go. Consider opening a support ticket."
+    Primary: "Delete my account"  (red)
+    Cancel:  "Keep my account"
+
+  REVOKE DOCUMENT ACCESS:
+    Title:   "Remove {client name}'s access to this document?"
+    Body:    "They will no longer be able to view or download it.
+              You can re-share it later if needed."
+    Primary: "Remove access"  (red)
+    Cancel:  "Cancel"
+
+  CLOSE TICKET:
+    Title:   "Close this ticket?"
+    Body:    "Ticket TKT-0042 will be closed. {Client name} will be
+              notified. They can reopen it if the issue isn't resolved."
+    Primary: "Close ticket"
+    Cancel:  "Keep open"
+
+  DISCARD DRAFT:
+    Title:   "Discard unsaved changes?"
+    Body:    "Your draft will be lost. This cannot be undone."
+    Primary: "Discard"  (red)
+    Cancel:  "Keep editing"
+
+  DEACTIVATE USER (admin):
+    Title:   "Deactivate {user name}'s account?"
+    Body:    "They will be signed out immediately and won't be able
+              to log back in. Their data remains intact. You can
+              reactivate this account at any time."
+    Primary: "Deactivate account"  (red)
+    Cancel:  "Cancel"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART D. ONBOARDING FLOWS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+D.1 ONBOARDING PHILOSOPHY
+──────────────────────────
+
+  Modern onboarding principles applied:
+    1. Zero-to-value as fast as possible. Don't make users fill in a
+       profile before they can see anything useful.
+    2. Progressive disclosure. Show only what's needed for the immediate
+       task. Add complexity as the user demonstrates readiness.
+    3. Contextual education. Tooltips and coachmarks appear in context,
+       not as a separate tutorial mode that interrupts the experience.
+    4. Skippable. Every onboarding step has a "Skip" option with no
+       friction. Users who skip are not penalized or nagged repeatedly.
+       The same tips resurface naturally through empty states.
+    5. Completeness signals. A non-intrusive progress indicator shows
+       what's been set up, motivating completion without pressure.
+
+
+D.2 CLIENT FIRST-LOGIN FLOW
+────────────────────────────
+
+  Context: Client received invite email, clicked the link, lands on
+  the "Set up your account" page.
+
+  ── Step 1 of 3: Set your password ─────────────────────────────────────────
+    URL: /onboarding/password?token={invite_token}
+    Pre-filled: email (read-only, taken from invite)
+
+    Heading:  "Welcome to your portal."
+    Subheading: "Set a password to secure your account."
+
+    Fields:
+      New password + confirm password
+      (Real-time strength meter, requirement checklist as above)
+
+    Progress indicator (top): ● ○ ○  (step 1 of 3, subtle)
+    CTA: "Set password and continue"
+
+    Note at bottom:
+      "By continuing, you agree to our Terms of Service and
+       Privacy Policy." (links open in new tab)
+
+  ── Step 2 of 3: A quick look around ──────────────────────────────────────
+    URL: /onboarding/tour
+    This is NOT a carousel or video. It's an annotated preview of the
+    real dashboard with three highlighted points.
+
+    Layout: The actual dashboard renders, but with a semi-transparent
+    overlay and three spotlight coachmarks:
+
+    Coachmark 1 (on "Tickets" nav item):
+      Tooltip title: "Your support requests"
+      Body: "Open a ticket whenever you need help. We'll respond
+             within 3 hours on business days."
+      [Next →]
+
+    Coachmark 2 (on "Documents" nav item):
+      Tooltip title: "Files we share with you"
+      Body: "Contracts, reports, and other documents your account
+             manager sends will appear here."
+      [Next →]
+
+    Coachmark 3 (on the "Quick Actions" bento cell):
+      Tooltip title: "Start here"
+      Body: "These buttons are your fastest route to the most
+             common actions."
+      [Got it — take me to my dashboard]
+
+    Skip link (always visible): "Skip tour, go to dashboard"
+
+  ── Step 3 of 3: (Optional) Complete your profile ─────────────────────────
+    URL: /onboarding/profile
+    This step is soft — it shows after the tour, but is clearly optional.
+
+    Heading: "One more thing — help us put a name to the account."
+    Subheading: "This takes 30 seconds and makes your experience better."
+
+    Fields:
+      · Phone number (optional) — helper: "Used only if we need to reach
+        you urgently about your account."
+      · Avatar: initials-based generated options (8 color options)
+        OR upload photo.
+      · Job title (optional)
+
+    CTA primary:   "Save and go to dashboard"
+    CTA secondary: "Skip for now"
+
+    After this step: full dashboard loads. Onboarding is complete.
+    No more prompts. If they skipped profile: a subtle, dismissable
+    banner appears ONCE on dashboard:
+      "Your profile is incomplete.  [Update profile]  [×]"
+      (Only shown once. Dismissing removes it permanently for this user.)
+
+
+D.3 MANAGER FIRST-LOGIN FLOW
+──────────────────────────────
+
+  Context: Admin created manager account. Manager received welcome email.
+  Managers are more technical than clients, but still benefit from
+  orientation since the portal has many sections.
+
+  ── Step 1: Set password (same as client flow) ─────────────────────────────
+
+  ── Step 2: MFA Setup (mandatory for managers) ─────────────────────────────
+    URL: /onboarding/mfa
+
+    Heading: "Secure your account with two-factor authentication."
+    Subheading: "Required for manager accounts. Protects client data
+                 in case your password is ever compromised."
+
+    Instructions:
+      1. "Download an authenticator app if you don't have one already."
+         App logos: Google Authenticator · Authy · 1Password · Bitwarden
+         (logos are decorative, no tracking)
+
+      2. "Scan this QR code:"
+         QR code rendered (sized min 200×200px for mobile scanning)
+         Can't scan? "Enter this code manually instead:" → shows
+         base32 TOTP secret in monospace font with copy button.
+
+      3. "Enter the 6-digit code from your app:"
+         Six individual input boxes (auto-advance on digit entry,
+         auto-submit on last digit — common TOTP UX pattern).
+         Error: "Incorrect code. Make sure your phone's time is accurate."
+
+      4. On success:
+         "Two-factor authentication is active."
+         Recovery codes displayed (exactly as described in client flow).
+         Checkbox: "✓ I've saved my recovery codes"
+         Button: "Continue" (enabled only when checkbox checked)
+
+  ── Step 3: Dashboard orientation (interactive, not passive) ──────────────
+    Managers get a more detailed orientation since they have more features.
+
+    The orientation uses a "checklist" pattern (like Notion/Linear's
+    getting started):
+
+    Heading: "Let's set up your workspace."
+    Subheading: "Complete these steps to get the most out of your portal."
+
+    Checklist items (completable in any order):
+      □ Invite your first client          [Invite a client →]
+      □ Upload a document                 [Upload →]
+      □ Explore the ticket queue          [View tickets →]
+      □ Customize your profile            [Edit profile →]
+
+    Progress bar: 0 of 4 steps complete.
+    After all steps: "You're all set! Here's your dashboard."
+
+    This checklist remains accessible via a "?" icon in the nav for 30
+    days after signup, then auto-hides when all tasks are complete or
+    after 30 days, whichever comes first.
+
+    Skip: "I know what I'm doing, skip to dashboard" (no friction, no nag)
+
+
+D.4 CONTEXTUAL HELP SYSTEM (IN-APP TOOLTIPS)
+──────────────────────────────────────────────
+
+  Pattern: Tooltip trigger = small "?" icon adjacent to labels or
+  section headings. Never inline with the content. Hover or click to show.
+  Tooltip max width: 280px. Rich text allowed (bold, links).
+  Tooltip position: auto-positioned (Floating UI / Popper.js) to avoid
+  viewport overflow.
+
+  Key tooltip content:
+
+  TOOLTIP: SLA (next to "SLA remaining" column):
+    "SLA stands for Service Level Agreement — the maximum time we
+     commit to responding to a ticket based on its priority.
+     Urgent: 4h · High: 24h · Normal: 72h · Low: 7 days"
+
+  TOOLTIP: Internal notes (next to "Internal note" toggle):
+    "Internal notes are visible only to managers and admins.
+     Clients will never see these comments."
+
+  TOOLTIP: Document watermarking:
+    "When enabled, each downloaded PDF will have the downloader's
+     name and download timestamp added as a subtle watermark.
+     This helps identify the source if the document is shared externally."
+
+  TOOLTIP: Access expiry (document sharing):
+    "After this date, the client will no longer be able to view or
+     download this document. The document itself won't be deleted."
+
+  TOOLTIP: Pending review (announcement):
+    "Your organization requires admin approval before announcements
+     are published. An admin will review this shortly."
+
+  TOOLTIP: Simulate User View:
+    "Renders the portal exactly as the selected user sees it.
+     All actions are read-only. Nothing you do in simulation mode
+     affects real data. Every simulation is logged in the audit trail."
+
+  TOOLTIP: SLA paused (on "awaiting client" status):
+    "The SLA timer is paused while waiting for a client response.
+     It resumes automatically when the client replies."
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART E. MODERN UX METHODS & ENGINEERING PATTERNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+E.1 OPTIMISTIC UI UPDATES
+──────────────────────────
+
+  Definition: The UI reflects the expected result of a mutation
+  immediately, before the server confirms it. If the server returns
+  an error, the UI rolls back with an explanation.
+
+  Applied patterns in NexusPortal:
+
+  Ticket reply:
+    User clicks "Send reply" →
+    Comment appears immediately in the thread (grey, "Sending…" label) →
+    Server confirms: label disappears, full style applies →
+    Server fails: comment turns red, shows "Failed to send. [Retry]"
+
+  Notification mark-as-read:
+    User clicks notification →
+    Badge count decreases immediately (client state update) →
+    Server syncs in background. On server error: count reverts silently.
+
+  Document like/unlike (future feature example):
+    Toggle state flips instantly → API call in background.
+
+  Toggle switches (notification prefs, document settings):
+    Switch moves immediately → debounced API call (300ms) →
+    On error: switch reverts + toast "Couldn't save. Try again."
+
+  Implementation: TanStack Query's useMutation with onMutate (optimistic
+  update), onError (rollback), and onSettled (re-sync) callbacks.
+
+
+E.2 SKELETON LOADING SCREENS
+─────────────────────────────
+
+  Rule: Never show a full-page spinner. Use skeleton screens that match
+  the layout of the content being loaded. Skeletons should pulse
+  (CSS animation: shimmer left-to-right gradient).
+
+  Dashboard bento:
+    Each cell shows its correct dimensions with placeholder shapes —
+    grey rounded bars for text, grey circles for avatars.
+    Cells load independently (no waterfall). A cell that loads fast
+    becomes real content while others still show skeleton.
+
+  Ticket list:
+    5 skeleton rows, each with: circle (avatar) + two grey bars
+    (subject + metadata line) + status badge shape.
+
+  Document list:
+    5 skeleton rows: file icon shape + two bars + badge.
+
+  KB article:
+    Title bar (wide) → 3 paragraph skeletons (varying width, looks
+    organic, not mechanical).
+
+  Implementation: A reusable <Skeleton> component with width, height,
+  borderRadius, and variant props. Variants: text, circle, rect, badge.
+  All skeletons use CSS animation only (no JS), respecting
+  prefers-reduced-motion: reduced → show static grey shape (no pulse).
+
+
+E.3 PROGRESSIVE WEB APP (PWA) CAPABILITIES
+────────────────────────────────────────────
+
+  NexusPortal ships as a PWA for authenticated users.
+
+  What this enables:
+    · "Add to home screen" on iOS and Android — full-screen, no browser
+      chrome, app icon appears on home screen.
+    · Service worker caches: static assets, last-viewed dashboard data.
+      If user goes offline: shows cached dashboard with banner:
+      "You're offline. Some content may be outdated."
+    · Push notifications (v1.1 scope): web push for new ticket updates.
+      Requires explicit opt-in (browser permission prompt). Never show
+      the permission prompt immediately on load — show it after the user
+      has received their first in-portal notification and clicked to view
+      it. Then: "Want to get notified instantly, even when the portal
+      is closed? [Enable notifications] [Maybe later]"
+
+  manifest.json:
+    · name: "Veltora Portal"
+    · short_name: "Portal"
+    · icons: 192×192 and 512×512 (adaptive icons for Android)
+    · theme_color: matches brand primary (#4f6ef7)
+    · background_color: "#f9fafb" (matches --color-neutral-50)
+    · display: "standalone"
+    · start_url: "/dashboard"
+
+
+E.4 URL STATE MANAGEMENT & DEEP LINKS
+───────────────────────────────────────
+
+  Modern apps should be fully deep-linkable. Every meaningful state
+  should be representable as a URL that can be bookmarked and shared.
+
+  Applied rules:
+    Ticket queue filters:
+      /tickets?status=open&priority=urgent&assignee=me
+      Changing a filter updates the URL (replaceState, no history entry).
+      Sharing the URL shows the same filtered view.
+
+    Search query:
+      /search?q=invoice+download&types=document,ticket
+      Hitting the back button returns to the previous page, not clears
+      the search. Search state lives in the URL, not component state.
+
+    Date range in analytics:
+      /analytics?from=2026-01-01&to=2026-03-01
+      Default range (last 30 days) is not reflected in URL to keep
+      links clean.
+
+    Active tab in settings:
+      /profile?tab=security
+      Tabs update URL on change. Direct link opens correct tab.
+
+    Drawer state:
+      Ticket drawer: /tickets?detail=TKT-0042
+      Opening a ticket pushes a URL. Browser back closes the drawer.
+      Sharing the URL opens the portal with that ticket's drawer open
+      (if authenticated and authorized).
+
+  Implementation: React Router v7 searchParams integration.
+  Custom useSearchParams hook wraps URLSearchParams with type safety.
+
+
+E.5 COMMAND PALETTE (Cmd+K)
+────────────────────────────
+
+  Pattern popularized by Linear, Vercel, GitHub. A keyboard-accessible
+  command center that lets power users navigate and take action without
+  mouse.
+
+  Trigger:          Cmd+K (Mac) / Ctrl+K (Windows/Linux)
+                    Also: click the search bar in the top nav.
+
+  Interface:
+    Overlay (dark scrim behind, modal centered, width 580px max):
+    · Search input (auto-focused, placeholder: "Search or jump to…")
+    · Results list (keyboard navigable with ↑↓, Enter to select)
+    · Section headers (e.g., "Recent", "Tickets", "Documents", "Actions")
+
+  Result types and appearance:
+    Navigation items:
+      Icon  "Go to Dashboard"           Shortcut: G then D
+      Icon  "Go to Tickets"             Shortcut: G then T
+      Icon  "Go to Documents"           Shortcut: G then O
+      Icon  "Go to Projects"            Shortcut: G then P
+
+    Quick actions (appear as suggestions when palette opens):
+      ⚡  "New Ticket"
+      ⚡  "Upload Document"
+      ⚡  "Invite Client"
+
+    Search results (appear as user types):
+      🎫  TKT-0042 — "Transaction not categorized"       Last updated 2h ago
+      📄  "Q1 2026 Report.pdf"                           Shared Mar 1
+      👤  "Sarah Johnson" (client)                       Active today
+      📚  "How to change your billing plan" (KB article)
+
+  Keyboard shortcuts reference (accessible via "?" in palette or footer):
+    G + D      Go to Dashboard
+    G + T      Go to Tickets
+    G + N      New Ticket
+    ?          Open keyboard shortcuts reference
+    Escape     Close palette
+
+  Implementation: cmdk library (by Radix UI) + custom styling.
+
+
+E.6 REAL-TIME UPDATES (WEBSOCKETS / SSE)
+─────────────────────────────────────────
+
+  Connections: Server-Sent Events (SSE) for read-only push.
+  More lightweight than WebSockets for this use case (no client→server
+  push needed over the persistent connection).
+
+  What updates in real-time:
+    · Notification bell badge counter
+    · Ticket status when a manager updates it (client sees "Resolved"
+      label appear without refreshing)
+    · New comments on a ticket the user is currently viewing
+    · Dashboard ticket queue (manager sees count change as tickets
+      come in or are resolved by teammates)
+    · Online status indicators in directory
+
+  Implementation:
+    Backend: EventSource endpoint at /api/v1/stream
+    Authenticated via short-lived signed SSE token (not cookie, because
+    EventSource doesn't send cookies cross-origin reliably on all browsers).
+    Token lifetime: 5 minutes, automatically refreshed by client.
+    Events: { type: "notification" | "ticket.updated" | "comment.added",
+              payload: { ... } }
+    Client: custom useSSE hook, reconnects with exponential backoff
+            (1s → 2s → 4s → max 30s) on connection drop.
+
+
+E.7 ACCESSIBILITY — IMPLEMENTATION DETAILS
+────────────────────────────────────────────
+
+  Beyond the WCAG checklist — practical implementation:
+
+  Focus management:
+    When a Drawer opens: focus moves to the drawer heading.
+    When a Drawer closes: focus returns to the element that opened it.
+    When a modal opens: focus trapped inside.
+    When a toast appears: announced by aria-live region (polite for
+    success, assertive for errors).
+
+  Keyboard navigation:
+    Command palette: full keyboard control (documented above).
+    DataTable: Tab to table, arrow keys to navigate rows, Enter to open.
+    Bento grid reorder: keyboard drag-and-drop via @dnd-kit (Space to
+    pick up, arrows to move, Space to drop, Escape to cancel).
+
+  Screen reader support:
+    All icon-only buttons have aria-label.
+    Status badges have aria-label not relying on color alone:
+      aria-label="Priority: Urgent" not just a red dot.
+    File upload dropzone: role="region" aria-label="File upload area".
+    Ticket comment thread: role="feed" aria-label="Ticket comments".
+    Loading states: aria-busy="true" on the container, aria-live="polite"
+    on the status region announcing "Loading…" / "Content loaded".
+
+  Reduced motion:
+    All Framer Motion animations check:
+      const prefersReducedMotion = useReducedMotion(); // framer-motion hook
+      if (prefersReducedMotion) → skip animation, show final state.
+    CSS pulse animations (skeletons): wrapped in
+      @media (prefers-reduced-motion: no-preference) { ... }
+
+
+E.8 ERROR BOUNDARIES & RESILIENCE
+────────────────────────────────────
+
+  Principle: One broken component should never crash the entire page.
+
+  Implementation:
+    React Error Boundaries around:
+      · Each bento cell (cell shows error state, others continue to load)
+      · The entire route (catches completely unhandled errors)
+      · The command palette
+      · Each major section (Tickets, Documents, etc.)
+
+  Error cell UI (for a single failed bento cell):
+    Icon: AlertTriangle (amber)
+    Text: "This panel couldn't load."
+    CTA: "Retry" (re-mounts the component)
+
+  Full page error boundary (entire route failed):
+    Full screen, centered:
+    Heading: "Something went wrong."
+    Body: "We've been notified. Try refreshing the page."
+    CTA: "Refresh" / "Go to dashboard"
+    Show: error ID (UUID, short) so user can reference in support:
+          "Error ID: a1b2c3d4"
+
+  Network error handling (TanStack Query):
+    Automatic retry: 3 times with exponential backoff for GET requests.
+    No retry for mutations (POST/PUT/DELETE) — don't double-submit.
+    Offline detection: navigator.onLine + window "offline" event →
+      show banner: "You appear to be offline. Changes may not save."
+
+
+E.9 PERFORMANCE PATTERNS
+──────────────────────────
+
+  Route-based code splitting:
+    Every route is a lazy-loaded chunk via React.lazy() + Suspense.
+    Suspense fallback: skeleton screen (not spinner) for the page layout.
+    Preload on hover: on hover over nav links, prefetch the route chunk:
+      onMouseEnter → import('./routes/tickets') (no-op if already loaded)
+
+  Image optimization:
+    Avatars: served via sharp on-the-fly resizing at /api/avatars/:userId?w=40
+    Stored as original → served at 40px, 80px, 160px via query param.
+    Format: WebP with JPEG fallback (Accept header negotiation).
+    Lazy loading: all img tags below fold have loading="lazy".
+
+  List virtualization:
+    TanStack Virtual (formerly react-virtual) applied to:
+      · Ticket queue (any list > 50 rows)
+      · Audit log (any list > 50 rows)
+      · Global search results (if > 20 results)
+    Without virtualization, rendering 500 rows in a table degrades FPS
+    noticeably on mid-range devices.
+
+  Request deduplication:
+    TanStack Query deduplicates identical requests within the same render
+    cycle automatically. Additionally, queries are keyed so that navigating
+    back to a previously-visited page shows stale data instantly while
+    revalidating in background (stale-while-revalidate).
+
+  Prefetching on navigation:
+    On /dashboard load, prefetch the first page of /tickets and /documents
+    in background. When user navigates, data is already cached.
+
+  Bundle size discipline:
+    Bundle analysis on every PR via vite-bundle-visualizer in CI.
+    Alerts if main bundle exceeds 150 KB gzipped.
+    Heavy dependencies (PDF.js, Tiptap, recharts) are in separate async
+    chunks, loaded only when the feature is first accessed.
+
+
+E.10 INTERNATIONALIZATION-READY ARCHITECTURE
+─────────────────────────────────────────────
+
+  v1.0 ships English only. But the codebase must be i18n-ready from day
+  one to avoid painful retrofit later. Every string in the UI lives in a
+  translation file, not hardcoded inline.
+
+  Implementation:
+    Library: react-i18next (industry standard, excellent TypeScript support)
+    Namespace structure:
+      /locales/en/
+        common.json        — buttons, labels, generic UI
+        auth.json          — login, signup, MFA strings
+        tickets.json       — all ticket-related copy
+        documents.json     — document library copy
+        projects.json      — project management copy
+        kb.json            — knowledge base copy
+        onboarding.json    — onboarding flow copy
+        errors.json        — all error messages
+        notifications.json — notification copy
+        admin.json         — admin panel copy
+
+  Key conventions:
+    · Date/time formatting: always use Intl.DateTimeFormat (not date-fns
+      format strings with hardcoded patterns). This ensures correct
+      localization of dates when other languages are added.
+    · Number formatting: Intl.NumberFormat for counts and file sizes.
+    · Pluralization: use i18next's built-in plural handling:
+        "{{count}} ticket" | "{{count}} tickets"
+    · Dynamic values in strings: interpolation only, never string concat:
+        t('tickets.submitted', { number: 'TKT-0042' })
+        → "Ticket #TKT-0042 submitted."
+        NOT: "Ticket #" + ticketNumber + " submitted."
+
+  String key naming convention:
+    section.component.action_or_state
+    Examples:
+      tickets.queue.empty_heading
+      tickets.queue.empty_body
+      documents.upload.success_toast
+      auth.mfa.incorrect_code_error
+
+
+E.11 FEATURE FLAGS
+───────────────────
+
+  Feature flags allow deploying code before it's publicly enabled,
+  enabling gradual rollouts and A/B testing without redeploying.
+
+  Implementation:
+    Backend: simple DB table system_feature_flags:
+      flag_key (TEXT PK), enabled (BOOLEAN), rollout_percentage (0-100),
+      enabled_for_roles (TEXT[]), description (TEXT)
+
+    Frontend: useFeatureFlag(key) hook fetches flags once on auth,
+    cached in Zustand. Components wrap conditional features:
+      {useFeatureFlag('push_notifications') && <PushNotificationBanner />}
+
+  Flags for v1.0 launch:
+    push_notifications       — off (v1.1)
+    email_reply_parsing      — off (v1.1)
+    advanced_analytics       — off (v1.1)
+    announcement_scheduling  — on
+    document_watermarking    — on
+    mfa_required_managers    — on
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART F. EMAIL TEMPLATES — COPY REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  All emails use MJML → compiled to HTML. Mobile-responsive by default.
+  Brand color applied to CTA buttons and header accent bar.
+
+  F.1 CLIENT INVITE EMAIL                  (trigger: manager invites client)
+  ─────────────────────────────────────────────────────────────────────────
+  Subject:  "Your Veltora portal access is ready"
+  Preview:  "{Manager name} has set up your account."
+
+  Body:
+    Hi {first_name},
+
+    {Manager name} has set up a portal account for you at Veltora.
+
+    Your portal is where you can:
+    — Open and track support requests
+    — Access documents and reports we share with you
+    — Follow the progress of your projects
+
+    {manager_note — if set}
+
+    → [Set up your account]
+
+    This link expires in 72 hours.
+    If you weren't expecting this, ignore it — nothing will happen.
+
+    — The Veltora team
+    support@veltora.io
+
+  F.2 TICKET CONFIRMATION                  (trigger: ticket created)
+  ─────────────────────────────────────────────────────────────────────────
+  Subject:  "Ticket received: {ticket_title} [#{ticket_number}]"
+  Preview:  "We'll respond within {sla_text}."
+
+  Body:
+    Hi {first_name},
+
+    We've received your support request.
+
+    Ticket: #{ticket_number}
+    Subject: {ticket_title}
+    Priority: {priority}
+    Expected response: {sla_description}
+
+    You can track this ticket and reply directly in your portal.
+
+    → [View ticket]
+
+    — Veltora Support
+
+  F.3 TICKET UPDATE                        (trigger: manager replies)
+  ─────────────────────────────────────────────────────────────────────────
+  Subject:  "Update on your ticket #{ticket_number}"
+  Preview:  "{manager_name} left a reply."
+
+  Body:
+    Hi {first_name},
+
+    {manager_name} replied to your ticket "{ticket_title}":
+
+    ─────────────────
+    {comment_excerpt — max 300 chars, then "… [read more]"}
+    ─────────────────
+
+    → [Reply in portal]
+
+    Ticket: #{ticket_number} · Status: {status}
+
+    — Veltora Support
+
+  F.4 TICKET RESOLVED                      (trigger: status → resolved)
+  ─────────────────────────────────────────────────────────────────────────
+  Subject:  "Your ticket has been resolved [#{ticket_number}]"
+  Preview:  "Let us know if you need anything else."
+
+  Body:
+    Hi {first_name},
+
+    Your support request #{ticket_number} has been marked as resolved.
+
+    If the issue is fixed, no action needed — the ticket will close
+    automatically in 7 days.
+
+    If the problem persists, you can reopen it:
+
+    → [Reopen ticket]
+
+    Was this resolution helpful?  [Yes]  [No]
+    (Links update the ticket's satisfaction rating)
+
+    — Veltora Support
+
+  F.5 DOCUMENT SHARED                      (trigger: manager shares document)
+  ─────────────────────────────────────────────────────────────────────────
+  Subject:  "{manager_name} shared a document with you"
+  Preview:  "{document_title} is now available in your portal."
+
+  Body:
+    Hi {first_name},
+
+    {manager_name} shared a document with you:
+
+    📄 {document_title}
+       {document_description — if set}
+       {file_size} · {file_type}
+       {expiry_note — if set: "Available until {date}"}
+
+    → [View document]
+
+    — Veltora
+
+  F.6 PASSWORD RESET                       (trigger: user requests reset)
+  ─────────────────────────────────────────────────────────────────────────
+  Subject:  "Reset your password"
+  Preview:  "This link expires in 2 hours."
+
+  Body:
+    Hi {first_name},
+
+    Someone requested a password reset for {email}.
+    If that was you, click below. If not, ignore this email —
+    your password hasn't been changed.
+
+    → [Reset my password]
+
+    This link expires in 2 hours.
+
+    — Veltora
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+END OF CONTENT & UX SPECIFICATION — NEXUSPORTAL v1.1
+Document: enterprise-portal-content-spec.txt
+Total supplementary sections: A–F (Company Identity, Role Narratives,
+UX Copywriting, Onboarding, Modern UX Methods, Email Templates)
+Intended to be read alongside: enterprise-portal-specification.txt (v1.0)
+Last updated: March 2026
+================================================================================

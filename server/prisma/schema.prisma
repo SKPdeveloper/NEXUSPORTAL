@@ -1,0 +1,606 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// USERS & AUTH
+// ============================================================================
+
+enum UserRole {
+  client
+  manager
+  admin
+}
+
+enum UserStatus {
+  active
+  inactive
+  pending
+}
+
+model User {
+  id            String     @id @default(uuid())
+  email         String     @unique
+  passwordHash  String
+  firstName     String
+  lastName      String
+  displayName   String?
+  avatar        String?
+  phone         String?
+  jobTitle      String?
+  company       String?
+  bio           String?
+  role          UserRole   @default(client)
+  status        UserStatus @default(pending)
+  mfaEnabled    Boolean    @default(false)
+  mfaSecret     String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  lastLoginAt   DateTime?
+
+  // Relations
+  tickets           Ticket[]
+  assignedTickets   Ticket[]         @relation("AssignedTickets")
+  ticketComments    TicketComment[]
+  documents         Document[]       @relation("DocumentOwner")
+  sharedDocuments   DocumentAccess[]
+  projects          Project[]        @relation("ProjectClient")
+  managedProjects   Project[]        @relation("ProjectManager")
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+  walletTransactions WalletTransaction[]
+  orders            Order[]
+  invitedBy         User?            @relation("UserInvites", fields: [invitedById], references: [id])
+  invitedById       String?
+  invitedUsers      User[]           @relation("UserInvites")
+  sessions          Session[]
+  reviews           Review[]         @relation("ReviewAuthor")
+  moderatedReviews  Review[]         @relation("ReviewModerator")
+  projectComments   ProjectComment[] @relation("ProjectCommentAuthor")
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  token        String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  ipAddress    String?
+  userAgent    String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+}
+
+model InviteToken {
+  id        String   @id @default(uuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdBy String
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([token])
+  @@index([email])
+}
+
+// ============================================================================
+// TICKETS
+// ============================================================================
+
+enum TicketStatus {
+  open
+  in_progress
+  awaiting_client
+  resolved
+  closed
+}
+
+enum TicketPriority {
+  low
+  normal
+  high
+  urgent
+}
+
+enum TicketCategory {
+  account_billing
+  technical_issue
+  data_privacy
+  feature_question
+  other
+}
+
+model Ticket {
+  id          String         @id @default(uuid())
+  number      String         @unique
+  subject     String
+  description String
+  status      TicketStatus   @default(open)
+  priority    TicketPriority @default(normal)
+  category    TicketCategory @default(other)
+  clientId    String
+  assignedToId String?
+  slaDeadline DateTime?
+  resolvedAt  DateTime?
+  closedAt    DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  client      User            @relation(fields: [clientId], references: [id])
+  assignedTo  User?           @relation("AssignedTickets", fields: [assignedToId], references: [id])
+  comments    TicketComment[]
+  attachments TicketAttachment[]
+
+  @@index([clientId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([priority])
+  @@index([number])
+}
+
+model TicketComment {
+  id         String   @id @default(uuid())
+  ticketId   String
+  authorId   String
+  content    String
+  isInternal Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  ticket     Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author     User     @relation(fields: [authorId], references: [id])
+
+  @@index([ticketId])
+  @@index([authorId])
+}
+
+model TicketAttachment {
+  id        String   @id @default(uuid())
+  ticketId  String
+  filename  String
+  filepath  String
+  mimeType  String
+  size      Int
+  createdAt DateTime @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+}
+
+// ============================================================================
+// DOCUMENTS
+// ============================================================================
+
+enum DocumentCategory {
+  contract
+  invoice
+  report
+  proposal
+  other
+}
+
+model Document {
+  id           String           @id @default(uuid())
+  title        String
+  description  String?
+  filename     String
+  filepath     String
+  mimeType     String
+  size         Int
+  category     DocumentCategory @default(other)
+  tags         String[]
+  version      Int              @default(1)
+  ownerId      String
+  watermark    Boolean          @default(false)
+  expiresAt    DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  owner        User             @relation("DocumentOwner", fields: [ownerId], references: [id])
+  accessGrants DocumentAccess[]
+  versions     DocumentVersion[]
+  projects     ProjectDocument[]
+
+  @@index([ownerId])
+  @@index([category])
+}
+
+model DocumentAccess {
+  id         String   @id @default(uuid())
+  documentId String
+  userId     String
+  grantedAt  DateTime @default(now())
+  expiresAt  DateTime?
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([documentId])
+  @@index([userId])
+}
+
+model DocumentVersion {
+  id         String   @id @default(uuid())
+  documentId String
+  version    Int
+  filename   String
+  filepath   String
+  size       Int
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+}
+
+// ============================================================================
+// PROJECTS
+// ============================================================================
+
+enum ProjectStatus {
+  draft
+  pending_approval
+  active
+  on_hold
+  completed
+  cancelled
+  rejected
+}
+
+enum MilestoneStatus {
+  pending
+  in_progress
+  completed
+  overdue
+}
+
+model Project {
+  id          String        @id @default(uuid())
+  name        String
+  description String?
+  status      ProjectStatus @default(draft)
+  budget      Decimal?      @db.Decimal(12, 2)
+  clientId    String
+  managerId   String?
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  client     User        @relation("ProjectClient", fields: [clientId], references: [id])
+  manager    User?       @relation("ProjectManager", fields: [managerId], references: [id])
+  milestones Milestone[]
+  comments   ProjectComment[]
+  reviews    Review[]
+  documents  ProjectDocument[]
+
+  @@index([clientId])
+  @@index([managerId])
+  @@index([status])
+}
+
+model ProjectDocument {
+  id         String   @id @default(uuid())
+  projectId  String
+  documentId String
+  addedAt    DateTime @default(now())
+
+  project  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, documentId])
+  @@index([projectId])
+  @@index([documentId])
+}
+
+model Milestone {
+  id          String          @id @default(uuid())
+  projectId   String
+  title       String
+  description String?
+  status      MilestoneStatus @default(pending)
+  dueDate     DateTime?
+  completedAt DateTime?
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model ProjectComment {
+  id            String   @id @default(uuid())
+  projectId     String
+  authorId      String
+  content       String
+  clientVisible Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  author  User    @relation("ProjectCommentAuthor", fields: [authorId], references: [id])
+
+  @@index([projectId])
+  @@index([authorId])
+}
+
+// ============================================================================
+// WALLET & ORDERS
+// ============================================================================
+
+enum TransactionType {
+  deposit
+  purchase
+  refund
+  project_reserve
+  project_release
+}
+
+model WalletTransaction {
+  id          String          @id @default(uuid())
+  userId      String
+  type        TransactionType
+  amount      Decimal         @db.Decimal(12, 2)
+  description String
+  orderId     String?
+  projectId   String?
+  createdAt   DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([type])
+}
+
+enum OrderStatus {
+  pending
+  processing
+  completed
+  cancelled
+  refunded
+}
+
+model Order {
+  id          String      @id @default(uuid())
+  number      String      @unique
+  userId      String
+  items       Json
+  subtotal    Decimal     @db.Decimal(12, 2)
+  discount    Decimal     @default(0) @db.Decimal(12, 2)
+  total       Decimal     @db.Decimal(12, 2)
+  status      OrderStatus @default(pending)
+  paymentMethod String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([number])
+  @@index([status])
+}
+
+// ============================================================================
+// CATALOG
+// ============================================================================
+
+enum ProductType {
+  package
+  service
+}
+
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  description String?
+  type        ProductType
+  price       Decimal     @db.Decimal(12, 2)
+  features    String[]
+  popular     Boolean     @default(false)
+  active      Boolean     @default(true)
+  order       Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([type])
+  @@index([active])
+}
+
+// ============================================================================
+// NOTIFICATIONS & ANNOUNCEMENTS
+// ============================================================================
+
+enum NotificationType {
+  ticket
+  document
+  project
+  announcement
+  system
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([read])
+}
+
+enum AnnouncementVisibility {
+  public
+  client
+  internal
+}
+
+model Announcement {
+  id          String                 @id @default(uuid())
+  title       String
+  content     String
+  visibility  AnnouncementVisibility @default(client)
+  pinned      Boolean                @default(false)
+  publishedAt DateTime?
+  expiresAt   DateTime?
+  authorId    String
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([visibility])
+  @@index([publishedAt])
+}
+
+// ============================================================================
+// KNOWLEDGE BASE
+// ============================================================================
+
+model KBCategory {
+  id          String      @id @default(uuid())
+  name        String
+  slug        String      @unique
+  description String?
+  icon        String?
+  order       Int         @default(0)
+  createdAt   DateTime    @default(now())
+
+  articles KBArticle[]
+
+  @@index([slug])
+}
+
+model KBArticle {
+  id          String   @id @default(uuid())
+  categoryId  String
+  title       String
+  slug        String   @unique
+  content     String
+  excerpt     String?
+  published   Boolean  @default(false)
+  views       Int      @default(0)
+  helpful     Int      @default(0)
+  notHelpful  Int      @default(0)
+  authorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category KBCategory @relation(fields: [categoryId], references: [id])
+
+  @@index([categoryId])
+  @@index([slug])
+  @@index([published])
+}
+
+// ============================================================================
+// AUDIT LOG
+// ============================================================================
+
+// ============================================================================
+// REVIEWS
+// ============================================================================
+
+enum ReviewStatus {
+  pending
+  approved
+  rejected
+}
+
+model Review {
+  id          String       @id @default(uuid())
+  authorId    String
+  rating      Int          // 1-5 зірок
+  text        String
+  projectId   String?
+  status      ReviewStatus @default(pending)
+  reviewedById String?
+  reviewedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  author     User     @relation("ReviewAuthor", fields: [authorId], references: [id])
+  project    Project? @relation(fields: [projectId], references: [id])
+  reviewedBy User?    @relation("ReviewModerator", fields: [reviewedById], references: [id])
+
+  @@index([authorId])
+  @@index([projectId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// AUDIT LOG
+// ============================================================================
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  changes    Json?
+  ipAddress  String?
+  userAgent  String?
+  result     String   @default("success")
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// FEATURE FLAGS
+// ============================================================================
+
+model FeatureFlag {
+  id                String   @id @default(uuid())
+  key               String   @unique
+  enabled           Boolean  @default(false)
+  rolloutPercentage Int      @default(0)
+  enabledForRoles   String[]
+  description       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([key])
+}
+
+// ============================================================================
+// COMPANY SETTINGS
+// ============================================================================
+
+model CompanySettings {
+  id            String   @id @default("default")
+  companyName   String   @default("Veltora")
+  logoUrl       String?
+  faviconUrl    String?
+  brandColor    String   @default("#4f6ef7")
+  supportEmail  String   @default("support@veltora.io")
+  footerText    String?
+  updatedAt     DateTime @updatedAt
+}

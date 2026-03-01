@@ -1,0 +1,70 @@
+{
+  "validation": {
+    "required": "This field is required.",
+    "email": "Email is required.",
+    "emailInvalid": "That doesn't look like a valid email address.",
+    "subject": "Add a subject so we know what this is about.",
+    "name": "Please enter your name.",
+    "urlInvalid": "Please enter a valid URL (starting with https://)",
+    "phoneInvalid": "Enter a phone number including country code, e.g. +380501234567",
+    "dateInPast": "Please pick a future date.",
+    "fileTooLarge": "This file is {{size}}MB. Maximum allowed is {{limit}}MB.",
+    "fileTypeInvalid": "We can't accept .{{ext}} files here. Accepted formats: {{formats}}.",
+    "passwordMismatch": "Passwords don't match.",
+    "passwordTooShort": "At least 12 characters",
+    "passwordNeedsUppercase": "At least one uppercase letter (A-Z)",
+    "passwordNeedsNumber": "At least one number (0-9)",
+    "passwordNeedsSpecial": "At least one special character (!@#$%...)",
+    "minLength": "Must be at least {{min}} characters.",
+    "maxLength": "Must be no more than {{max}} characters."
+  },
+  "auth": {
+    "duplicateEmail": "An account with this email already exists. Try signing in instead.",
+    "invalidCredentials": "Incorrect email or password.",
+    "mfaInvalid": "That code is incorrect or has expired. Codes are valid for 30 seconds — try again.",
+    "rateLimited": "Too many attempts. Please wait 15 minutes before trying again.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "accountDisabled": "Your account has been disabled. Contact support for help.",
+    "inviteExpired": "This invite link has expired. Contact your account manager for a new one.",
+    "inviteInvalid": "This invite link is invalid or has already been used."
+  },
+  "server": {
+    "generic": "Something went wrong on our end. We've been notified. Please try again in a moment.",
+    "network": "Couldn't connect to the server. Check your internet connection.",
+    "timeout": "The request took too long. Please try again."
+  },
+  "upload": {
+    "failed": "Upload failed. Check your connection and try again."
+  },
+  "send": {
+    "failed": "Couldn't send your reply. Try again."
+  },
+  "delete": {
+    "failed": "Couldn't delete this item. Try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "cta": "Go to dashboard"
+  },
+  "accessDenied": {
+    "title": "Access denied",
+    "description": "You don't have permission to view this page.",
+    "cta": "Go back"
+  },
+  "offline": {
+    "title": "You appear to be offline",
+    "description": "Changes may not save. Check your connection."
+  },
+  "boundary": {
+    "title": "Something went wrong.",
+    "description": "We've been notified. Try refreshing the page.",
+    "refresh": "Refresh",
+    "dashboard": "Go to dashboard",
+    "errorId": "Error ID: {{id}}"
+  },
+  "cell": {
+    "title": "This panel couldn't load.",
+    "retry": "Retry"
+  }
+}

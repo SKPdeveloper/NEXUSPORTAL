@@ -1,0 +1,126 @@
+{
+  "title": "Tickets",
+  "newTicket": "New Ticket",
+  "viewTicket": "View ticket",
+  "backToTickets": "Back to tickets",
+  "status": {
+    "open": "Open",
+    "in_progress": "In Progress",
+    "awaiting_client": "Awaiting Client",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "category": {
+    "account_billing": "Account & Billing",
+    "technical": "Technical Issue",
+    "data_privacy": "Data & Privacy",
+    "feature_question": "Feature Question",
+    "other": "Other"
+  },
+  "form": {
+    "subject": "Subject",
+    "subjectPlaceholder": "Briefly describe the issue",
+    "subjectHelper": "Good: 'Transaction from Apr 12 not categorized'. Not ideal: 'problem with the app'",
+    "category": "Category",
+    "description": "Description",
+    "descriptionPlaceholder": "Tell us what happened. The more detail, the faster we can help.",
+    "priority": "Priority",
+    "priorityNote": "If urgent, we'll contact you directly. Please make sure your phone number is in your profile.",
+    "attachments": "Attachments",
+    "attachmentsHelper": "Drag and drop files here, or click to browse. Max 25 MB per file.",
+    "submit": "Submit ticket"
+  },
+  "detail": {
+    "createdBy": "Created by",
+    "assignedTo": "Assigned to",
+    "unassigned": "Unassigned",
+    "sla": "SLA deadline",
+    "slaPaused": "SLA paused",
+    "lastUpdated": "Last updated",
+    "history": "Ticket history",
+    "relatedTickets": "Related tickets"
+  },
+  "comments": {
+    "title": "Comments",
+    "reply": "Reply",
+    "sendReply": "Send reply",
+    "internalNote": "Internal note",
+    "sendNote": "Send note",
+    "placeholder": "Type your reply...",
+    "internalPlaceholder": "This note is only visible to managers and admins.",
+    "sending": "Sending...",
+    "failed": "Failed to send.",
+    "attachFile": "Attach file"
+  },
+  "actions": {
+    "take": "Take ticket",
+    "assign": "Assign to",
+    "resolve": "Resolve",
+    "close": "Close ticket",
+    "reopen": "Reopen",
+    "waitingOnClient": "Waiting on client",
+    "markInProgress": "Mark as in progress"
+  },
+  "queue": {
+    "title": "Ticket Queue",
+    "filters": {
+      "all": "All",
+      "mine": "Mine",
+      "unassigned": "Unassigned",
+      "awaitingClient": "Awaiting client",
+      "overdueSla": "Overdue SLA",
+      "highUrgent": "High/Urgent"
+    },
+    "columns": {
+      "ticket": "Ticket",
+      "client": "Client",
+      "company": "Company",
+      "priority": "Priority",
+      "status": "Status",
+      "lastUpdate": "Last update",
+      "sla": "SLA",
+      "assignedTo": "Assigned to"
+    },
+    "bulkActions": {
+      "assign": "Assign to",
+      "changePriority": "Change priority",
+      "changeStatus": "Change status",
+      "export": "Export selected"
+    }
+  },
+  "empty": {
+    "client": {
+      "title": "No tickets yet.",
+      "description": "Have a question or running into something? Open a ticket and we'll help you out.",
+      "cta": "Open a ticket"
+    },
+    "manager": {
+      "title": "You're all caught up.",
+      "description": "No open tickets right now. Enjoy it while it lasts."
+    }
+  },
+  "success": {
+    "created": "Your ticket has been submitted.",
+    "ticketNumber": "Ticket #{{number}}",
+    "submittedNow": "Submitted just now",
+    "emailConfirmation": "You'll receive an email confirmation and updates at {{email}}.",
+    "expectedResponse": "Expected first response: {{time}}",
+    "viewTicket": "View ticket",
+    "backToDashboard": "Back to dashboard"
+  },
+  "resolve": {
+    "title": "Close this ticket?",
+    "description": "{{client}} will be notified. They can reopen it if the issue isn't resolved.",
+    "confirm": "Close ticket",
+    "cancel": "Keep open"
+  },
+  "sla": {
+    "tooltip": "SLA stands for Service Level Agreement — the maximum time we commit to responding to a ticket based on its priority.\nUrgent: 4h · High: 24h · Normal: 72h · Low: 7 days"
+  }
+}
