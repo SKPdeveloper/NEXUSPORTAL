@@ -264,20 +264,33 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
   updateMilestone: async (projectId, milestoneId, data) => {
     set({ isLoading: true, error: null });
     try {
-      await api.updateMilestone(projectId, milestoneId, data);
-      set((state) => ({
-        projects: state.projects.map((p) =>
+      const response = await api.updateMilestone(projectId, milestoneId, data);
+      const updatedMilestone = {
+        ...data,
+        completedAt: response.completedAt || (data.status === 'completed' ? new Date().toISOString() : undefined),
+      };
+      set((state) => {
+        const updateMilestones = (milestones: Milestone[]) =>
+          milestones.map((m) =>
+            m.id === milestoneId ? { ...m, ...updatedMilestone } : m
+          );
+
+        const updatedProjects = state.projects.map((p) =>
           p.id === projectId
-            ? {
-                ...p,
-                milestones: p.milestones.map((m) =>
-                  m.id === milestoneId ? { ...m, ...data } : m
-                ),
-              }
+            ? { ...p, milestones: updateMilestones(p.milestones) }
             : p
-        ),
-        isLoading: false,
-      }));
+        );
+
+        const updatedCurrentProject = state.currentProject?.id === projectId
+          ? { ...state.currentProject, milestones: updateMilestones(state.currentProject.milestones) }
+          : state.currentProject;
+
+        return {
+          projects: updatedProjects,
+          currentProject: updatedCurrentProject,
+          isLoading: false,
+        };
+      });
     } catch (error: any) {
       set({ error: error.message, isLoading: false });
       throw error;
