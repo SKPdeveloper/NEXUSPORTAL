@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
 import { useProjectStore } from '@/stores/projectStore'
 import { cn, formatDate, formatRelativeTime } from '@/lib/utils'
@@ -106,6 +106,7 @@ const statusConfig: Record<ProjectStatus, { icon: React.ElementType; color: stri
 }
 
 export function ProjectsPage() {
+  const navigate = useNavigate()
   const { user } = useAuthStore()
   const {
     projects,
@@ -454,7 +455,7 @@ export function ProjectsPage() {
               return (
                 <div
                   key={project.id}
-                  onClick={() => setSelectedProjectId(project.id)}
+                  onClick={() => navigate(`/projects/${project.id}`)}
                   className={cn(
                     'group relative bg-white rounded-2xl border-2 p-6 cursor-pointer transition-all duration-300',
                     'hover:border-purple-300 hover:shadow-xl hover:shadow-purple-500/10 hover:-translate-y-0.5',
